@@ -15,6 +15,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "test": "node --test \"scripts/test/**/*.test.mjs\"",
     "type": "node scripts/check-syntax.mjs",
     "verify:catalog": "node scripts/verify-catalog.mjs",
     "verify:pull": "node scripts/verify-pull.mjs --dir dist/pages",
