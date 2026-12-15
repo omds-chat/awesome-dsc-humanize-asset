@@ -257,7 +257,7 @@ function readIndex(root, problems) {
     } else {
       for (const type of item.types) {
         if (!CONTENT_TYPES.includes(type)) {
-          problems.push(problem('error', 'ASSETS_INDEX_TYPE_UNKNOWN', 'types 出现四类之外的取值 ' + JSON.stringify(type), entryWhere))
+          problems.push(problem('error', 'ASSETS_INDEX_TYPE_UNKNOWN', 'types 出现五类之外的取值 ' + JSON.stringify(type), entryWhere))
         } else if (types.includes(type)) {
           problems.push(problem('error', 'ASSETS_INDEX_TYPE_DUPLICATE', 'types 重复出现 ' + type, entryWhere))
         } else {
@@ -282,7 +282,7 @@ function readIndex(root, problems) {
  * @param {object} context 上下文
  * @param {Array<object>} context.problems 问题收集数组
  * @param {boolean} [context.requireIndex] 是否要求 assets.json 存在
- * @param {string|null} [context.expectedFormatVersion] 合集接受的格式版本,取自 meta.json
+ * @param {string|null} [context.expectedFormatVersion] 合集声明的格式版本,取自 meta.json;按主版本判断兼容
  * @returns {object} 统计数字
  */
 export function validateAssetsTree(root, { problems, requireIndex = false, expectedFormatVersion = null }) {

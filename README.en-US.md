@@ -6,7 +6,7 @@ The community asset package collection for dsc-humanize. Asset packages are regi
 
 ## Positioning and scope
 
-An asset package is a pure data package used by dsc-humanize: a root metadata file `asset.json` plus up to four kinds of content (persona, label sets, strategy rules, injection text). Users import it, and it is never code-signed. The format, JSON Schema, skeleton and validator live only in [dsc-humanize-asset-template](https://github.com/omds-chat/dsc-humanize-asset-template).
+An asset package is a pure data package used by dsc-humanize: a root metadata file `asset.json` plus content of up to five kinds (persona, label sets, strategy rules, injection text, contrast examples). Users import it, and it is never code-signed. The format, JSON Schema, skeleton and validator live only in [dsc-humanize-asset-template](https://github.com/omds-chat/dsc-humanize-asset-template).
 
 This repository is one source in the asset ecosystem. It does three things: register authors and packages, pull and distribute packages according to that registration, and sign the three-layer manifests with its end-entity certificate (EEC). It never rewrites package content and never vouches for what a package says.
 
@@ -32,6 +32,8 @@ Inclusion is not endorsement. A manifest signature only proves that the distribu
 | Package validator | `scripts/validate-asset-package.mjs` of the same repository | No |
 | Registration, manifests and directory index | `schemas/` of this repository | Yes, these formats belong to this repository |
 
+The current format baseline and spec version are both `1.1.0`, compatible by major version: `1.0.0` packages with the same major version are still accepted, while packages with a different major version are rejected explicitly.
+
 This repository does not ship a template repository that replicates itself: there is no `awesome-dsc-humanize-asset-set-template` and no second copy of the asset package spec. To start a new collection, follow the structure of this repository; to change the package format, change it upstream and bump the version there.
 
 ## Distribution layout
@@ -40,7 +42,7 @@ The collection is published as a Pages bundle. On every release, CI pulls packag
 
 ```text
 <collection>/
-├── meta.json                           # L1, collection metadata: spec and format versions accepted
+├── meta.json                           # L1, collection metadata: declared spec version and format baseline
 ├── tags.json                           # L1, preset tag vocabulary
 ├── assets.json                         # L1, package index generated from catalog
 ├── manifest.json                       # L1 manifest
@@ -175,7 +177,7 @@ openssl cms -verify -binary -md sha512 -inform DER -in manifest.json.sig -conten
 | 5 | Tags come from the preset vocabulary in `tags.json`; an unknown tag aborts the build as a registration error |
 | 6 | Pulled result: author and package lists match their directories, `versions.json` has `latest` inside `versions`, and versions are unique |
 | 7 | Each version directory's package root contains only `asset.json`, declared type directories and an optional `README.md`; declarations and directories match in both directions |
-| 8 | Package metadata has closed fields and valid values; `formatVersion` equals the format version declared in `site/meta.json`; `id` and `version` match the path |
+| 8 | Package metadata has closed fields and valid values; `formatVersion` has the same major version as the format version declared in `site/meta.json` (`1.0.0` and `1.1.0` are accepted); `id` and `version` match the path |
 | 9 | Content files are JSON objects, and content ids are unique within a type |
 | 10 | The three manifests are structurally valid (`schemaVersion` 1, positive `revision`, entries limited to `path` and `sha512`) and their coverage equals the layer's expected file set exactly |
 | 11 | Every recorded SHA-512 matches the actual file, reporting layer and file on mismatch |

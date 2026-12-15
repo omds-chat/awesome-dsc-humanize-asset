@@ -11,7 +11,7 @@
 | [catalog/README.md](../catalog/README.md) | 收录登记的唯一入口说明 | 登记目录结构、`author.json` 与 `package.json` 字段、作者站点发布约定、标签词表、收录后的处理、下架与 `removed.json` | 提交收录、修改登记、撤回或下架包时 | 贡献者 |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | 面向资产作者的收录指南 | 收录条件、包与登记文件的准备、本地校验、合并后的机器核对、证书与签名边界、常见拒绝原因 | 准备投稿、写 PR 说明、判断登记为什么被拒时 | 贡献者 |
 | [.github/pipeline.README.md](../.github/pipeline.README.md) | 构建流水线说明 | 步骤与失败边界、证书位置与是否下发、签名命令、发布目录结构与清单覆盖、revision 语义、Pages 环境文件结构与入口地址形态、分支结构、本地复现 | 改流水线、复现构建、排查发布失败、核对站点结构与分支情况 | 维护者 |
-| [site/README.md](../site/README.md) | 合集设置说明 | `tags.json` 词表、`meta.json` 的规范版本声明、为什么没有站点工程 | 改标签、改接受的格式版本、排查构建版本判定 | 维护者、贡献者 |
+| [site/README.md](../site/README.md) | 合集设置说明 | `tags.json` 词表、`meta.json` 的规范版本声明、为什么没有站点工程 | 改标签、改格式基线与兼容策略、排查构建版本判定 | 维护者、贡献者 |
 | [schemas/README.md](../schemas/README.md) | JSON Schema 索引 | 五份 schema 的约束对象与要点、Schema 管不到而由脚本承担的判定 | 改字段、加校验、判断某份 JSON 结构是否合法 | 维护者、Agent |
 | [docs/design/asset-collection-pipeline.md](design/asset-collection-pipeline.md) | 流水线机制与取舍的设计说明 | catalog 驱动模型、拉取模型与 `files` 清单的理由、三层清单与 revision、证书与签名边界、异常剔除、与插件合集的差异、已否决方案、未定稿项 | 判断「为什么这样定」「这样改会不会破坏既有取舍」时 | 维护者、Agent |
 | [docs/README.md](README.md) | 本索引 | 文档主表、冲突时的优先级、文档分层、目录结构、维护约定 | 找文档、判断该读哪一份、新增或删除文档时 | Agent、维护者 |
@@ -82,7 +82,7 @@ awesome-dsc-humanize-asset/
 │   └── lib/                        上述脚本共用的判定与文件操作
 └── site/                           合集设置
     ├── README.md
-    ├── meta.json                   接受的规范版本与格式版本
+    ├── meta.json                   声明的规范版本与格式基线
     └── tags.json                   预设标签词表
 ```
 

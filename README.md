@@ -6,7 +6,7 @@ dsc-humanize 的社区资产包合集。资产包在这里按目录登记、由 
 
 ## 定位与收录范围
 
-资产包是 dsc-humanize 使用的纯数据包:由包根目录的元数据 `asset.json` 与四类内容(人物设定、分类标签集、策略规则、注入文本)组成,由用户导入,不做代码签名。格式、Schema、骨架与校验脚本只在 [dsc-humanize-asset-template](https://github.com/omds-chat/dsc-humanize-asset-template) 维护。
+资产包是 dsc-humanize 使用的纯数据包:由包根目录的元数据 `asset.json` 与五类内容(人物设定、分类标签集、策略规则、注入文本、对比示例)中的若干类组成,由用户导入,不做代码签名。格式、Schema、骨架与校验脚本只在 [dsc-humanize-asset-template](https://github.com/omds-chat/dsc-humanize-asset-template) 维护。
 
 本仓库是资产生态里的一个来源,做三件事:登记作者与包、按登记拉取并分发、用终端签名证书(EEC)给三层清单签名。它不改写包内容,也不替作者背书内容。
 
@@ -32,6 +32,8 @@ dsc-humanize 的社区资产包合集。资产包在这里按目录登记、由 
 | 包校验脚本 | 同上仓库的 `scripts/validate-asset-package.mjs` | 否 |
 | 收录登记、三层清单与目录索引 | 本仓库的 `schemas/` | 是,这些是本仓库自有的格式 |
 
+当前格式基线与规范版本均为 `1.1.0`,按主版本兼容:同主版本的 `1.0.0` 包仍可收录,主版本不同的包显式拒绝。
+
 本仓库不提供「复刻自身」的模板仓库:没有 `awesome-dsc-humanize-asset-set-template`,也没有第二份资产包规范。要新建合集,直接按本仓库的结构做;要改资产包格式,回到 dsc-humanize-asset-template 改并升版本,不在本仓库就地打补丁。
 
 ## 分发结构
@@ -40,7 +42,7 @@ dsc-humanize 的社区资产包合集。资产包在这里按目录登记、由 
 
 ```text
 <collection>/
-├── meta.json                           # L1,合集元数据:接受的规范版本与格式版本
+├── meta.json                           # L1,合集元数据:声明的规范版本与格式基线
 ├── tags.json                           # L1,预设标签词表
 ├── assets.json                         # L1,资产包目录索引,由 catalog 生成
 ├── manifest.json                       # L1 清单
@@ -175,7 +177,7 @@ openssl cms -verify -binary -md sha512 -inform DER -in manifest.json.sig -conten
 | 5 | 标签取自 `tags.json` 的预设词表;不在词表内按登记错误中止构建 |
 | 6 | 拉取结果:作者清单与包清单与目录一致,`versions.json` 的 `latest` 在列表内,版本号互不重复 |
 | 7 | 每个版本目录的包根只含 `asset.json`、已声明的类型目录与可选 `README.md`;类型声明与类型目录双向一致 |
-| 8 | 包元数据字段封闭、取值合法,`formatVersion` 与 `site/meta.json` 声明的格式版本一致,`id` 与 `version` 与目录一致 |
+| 8 | 包元数据字段封闭、取值合法,`formatVersion` 与 `site/meta.json` 声明的格式版本同主版本(当前接受 `1.0.0` 与 `1.1.0`),`id` 与 `version` 与目录一致 |
 | 9 | 内容文件是 JSON 对象,内容标识在同一类型内唯一 |
 | 10 | 三层清单结构合法,`schemaVersion` 为 1、`revision` 为正整数、条目只含 `path` 与 `sha512`;覆盖范围与该层应有的文件严格相等 |
 | 11 | 清单记录的每个 SHA-512 与文件实际内容一致,不一致时报出层号与具体文件 |

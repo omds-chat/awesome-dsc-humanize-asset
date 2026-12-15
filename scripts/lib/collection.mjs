@@ -17,8 +17,8 @@ export const MANIFEST_FILE = 'manifest.json'
 export const MANIFEST_SIG_SUFFIX = '.sig'
 export const MANIFEST_SCHEMA_VERSION = 1
 
-/** 资产包的四类内容类型,取自 dsc-humanize-asset-template 的规范第三节,顺序固定。 */
-export const CONTENT_TYPES = ['persona', 'labels', 'strategies', 'injection']
+/** 资产包的五类内容类型,取自 dsc-humanize-asset-template 的规范 1.1.0 第三节,顺序固定。 */
+export const CONTENT_TYPES = ['persona', 'labels', 'strategies', 'injection', 'examples']
 
 /** 包根目录除类型目录之外允许出现的条目:元数据与面向人的说明。 */
 export const PACKAGE_ROOT_FILES = ['asset.json', 'README.md']

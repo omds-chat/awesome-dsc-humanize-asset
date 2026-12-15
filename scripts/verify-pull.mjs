@@ -23,7 +23,7 @@ function usage() {
     '',
     '选项:',
     '  --dir <目录>       发布目录或拉取暂存目录,默认 dist/pages',
-    '  --format-version   期望的包格式版本;给出时逐包比对 asset.json 的 formatVersion',
+    '  --format-version   期望的包格式版本;给出时按主版本逐包比对 asset.json 的 formatVersion',
     '  --json             以 JSON 输出校验结果',
     '  --help             显示本说明',
     '',

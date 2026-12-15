@@ -89,7 +89,7 @@ catalog/
 ├── versions.json                    版本索引:latest、versions 与每个版本的包内文件列表
 └── <版本>/                          包根,内容与资产包布局一致
     ├── asset.json                   包元数据
-    ├── <类型目录>/<内容文件>.json     四类内容,按包内的 types 取舍
+    ├── <类型目录>/<内容文件>.json     五类内容,按包内的 types 取舍
     └── README.md                    可选,面向人的说明,不属于内容
 ```
 
@@ -125,7 +125,7 @@ catalog/
 
 1. 校验登记文件的结构、作者与包标识的目录一致性、标签取值,以及 `certs/` 的证书材料。
 2. 到 `base_url` 拉取该包的 `versions.json`,再按 `files` 逐个取包内文件,按字节原样写入 `assets/<作者>/<包标识>/<版本>/`。
-3. 校验拉取结果的形状:元数据字段与取值、包根条目、类型声明与类型目录双向一致、内容标识在同一类型内唯一、`formatVersion` 与合集声明的格式版本一致。
+3. 校验拉取结果的形状:元数据字段与取值、包根条目、类型声明与类型目录双向一致、内容标识在同一类型内唯一、`formatVersion` 与合集声明的格式版本同主版本。
 4. 写目录索引 `assets.json`、作者清单 `assets/author_manifest.json` 与各包的 `versions.json`,把 `catalog/` 与 `certs/` 复制进发布目录,再生成 L1、L2、L3 三层清单。
 5. 用本合集 EEC 逐层签名 `manifest.json`,产出 `manifest.json.sig`;签名由 CI 用 `openssl cms` 完成。
 6. 用 `scripts/verify-bundle.mjs` 交叉校验索引、登记副本、`assets/` 树与三层清单,再独立验签一次。

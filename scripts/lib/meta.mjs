@@ -2,8 +2,9 @@
  * 合集元数据的形状。
  *
  * site/meta.json 是发布目录 meta.json 的唯一来源,只声明两件事:本合集按哪个规范版本判定资产包,
- * 以及接受哪个包格式版本。两个版本都对齐 dsc-humanize-asset-template 的 specs/spec-version.json,
- * 上游升版时改这里并同步 lib/asset-package.mjs 的字段约束,不做静默兼容。
+ * 以及以哪个包格式版本为基线。两个版本都对齐 dsc-humanize-asset-template 的 specs/spec-version.json,
+ * 包格式按主版本兼容(1.1.0 基线接受 1.0.0 包),主版本不同的包显式拒绝;
+ * 上游升版时改这里并同步 lib/asset-package.mjs 的字段约束。
  */
 
 import { existsSync } from 'node:fs'

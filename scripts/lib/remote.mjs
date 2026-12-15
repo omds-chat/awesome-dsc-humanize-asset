@@ -3,7 +3,7 @@
  *
  * 作者站点按本合集的发布约定组织,与资产包自身的格式分开:
  *   <base_url>versions.json           版本索引,含每个版本的包内文件列表(HTTP 无法列举目录)
- *   <base_url><版本>/<包内路径>        包内文件,asset.json 与四类内容目录原样,不额外加文件
+ *   <base_url><版本>/<包内路径>        包内文件,asset.json 与五类内容目录原样,不额外加文件
  * 包本体仍是 dsc-humanize-asset-template 定义的资产包:包根只有 asset.json、已声明的类型目录与可选 README.md。
  *
  * 本模块只取字节与判形状,不签名、不改写包内容。任何一步失败都抛错,由调用方按运行期异常把该包从本次发布剔除。
@@ -60,7 +60,7 @@ async function fetchJson(url, options) {
  * @param {object} context 上下文
  * @param {string} context.baseUrl 登记里的作者站点基址
  * @param {string} context.id 包标识
- * @param {string|null} context.expectedFormatVersion 合集接受的格式版本
+ * @param {string|null} context.expectedFormatVersion 合集声明的格式版本;按主版本判断兼容
  * @param {number} [context.timeoutMs] 单请求超时
  * @returns {Promise<{latest: string, versions: string[], packages: Map<string, Map<string, Buffer>>, types: Map<string, string[]>}>}
  */

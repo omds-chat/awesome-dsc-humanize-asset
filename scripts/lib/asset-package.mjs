@@ -13,6 +13,21 @@ import { problem } from './check-report.mjs'
 /** 三段数字版本号,不允许前导零。 */
 export const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 
+const majorOf = (version) => String(version).split('.')[0]
+
+/** 比较三段版本号,left 不低于 right 时返回 true。 */
+const semverAtLeast = (left, right) => {
+  const a = String(left).split('.').map(Number)
+  const b = String(right).split('.').map(Number)
+  for (let index = 0; index < 3; index += 1) {
+    if (a[index] !== b[index]) return a[index] > b[index]
+  }
+  return true
+}
+
+/** 1.1.0 新增特性的版本门槛。 */
+const FEATURE_VERSION = '1.1.0'
+
 /** 包标识:小写字母开头,只含小写字母、数字与连字符,长度 3 到 64。 */
 export const ASSET_ID_RE = /^[a-z][a-z0-9-]{2,63}$/
 
@@ -25,7 +40,7 @@ export const METADATA_FIELDS = ['formatVersion', 'id', 'name', 'version', 'descr
 /** 元数据的必填字段。 */
 export const METADATA_REQUIRED_FIELDS = ['formatVersion', 'id', 'name', 'version', 'description', 'author', 'types']
 
-/** 判断是否四类内容之一。 */
+/** 判断是否五类内容之一。 */
 export function isContentType(value) {
   return CONTENT_TYPES.includes(value)
 }
@@ -48,7 +63,7 @@ export function splitContentPath(relPath) {
  * @param {unknown} data 解析后的 JSON
  * @param {object} context 上下文
  * @param {string|null} context.expectedId 期望的包标识,通常取登记目录名
- * @param {string|null} context.expectedFormatVersion 合集接受的格式版本,取自 site/meta.json
+ * @param {string|null} context.expectedFormatVersion 合集声明的格式版本,取自 site/meta.json;按主版本判断兼容
  * @param {string} context.where 问题定位用的相对路径
  * @param {Array<object>} context.problems 问题收集数组
  * @returns {{id: string, version: string, types: string[]}|null} 关键字段,读不到时返回 null
@@ -73,12 +88,12 @@ export function validateMetadata(data, { expectedId = null, expectedFormatVersio
   if (formatVersion !== undefined) {
     if (typeof formatVersion !== 'string' || !SEMVER_RE.test(formatVersion)) {
       problems.push(problem('error', 'METADATA_FORMAT_VERSION_INVALID', 'formatVersion 必须是三段数字,当前为 ' + JSON.stringify(formatVersion), where))
-    } else if (expectedFormatVersion && formatVersion !== expectedFormatVersion) {
+    } else if (expectedFormatVersion && majorOf(formatVersion) !== majorOf(expectedFormatVersion)) {
       problems.push(
         problem(
           'error',
           'METADATA_FORMAT_VERSION_MISMATCH',
-          'formatVersion 为 ' + formatVersion + ',本合集只接受 ' + expectedFormatVersion,
+          'formatVersion 为 ' + formatVersion + ',与本合集声明的主版本(' + expectedFormatVersion + ')不同',
           where,
         ),
       )
@@ -118,7 +133,16 @@ export function validateMetadata(data, { expectedId = null, expectedFormatVersio
       const seen = new Set()
       for (const item of data.types) {
         if (!isContentType(item)) {
-          problems.push(problem('error', 'METADATA_TYPE_UNKNOWN', 'types 出现四类之外的取值 ' + JSON.stringify(item) + ',类型集合固定', where))
+          problems.push(problem('error', 'METADATA_TYPE_UNKNOWN', 'types 出现五类之外的取值 ' + JSON.stringify(item) + ',类型集合固定', where))
+          continue
+        }
+        if (
+          item === 'examples'
+          && typeof formatVersion === 'string'
+          && SEMVER_RE.test(formatVersion)
+          && !semverAtLeast(formatVersion, FEATURE_VERSION)
+        ) {
+          problems.push(problem('error', 'METADATA_TYPE_FORMAT_FEATURE', 'examples 是格式 ' + FEATURE_VERSION + ' 新增的内容类型,按格式版本 ' + formatVersion + ' 判定时不允许声明', where))
           continue
         }
         if (seen.has(item)) {

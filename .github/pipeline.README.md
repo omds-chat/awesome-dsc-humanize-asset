@@ -132,7 +132,7 @@ node scripts/verify-bundle.mjs --dir dist/pages
 │           ├── manifest.json.sig            # L3 清单签名,CI 生成
 │           └── <x.y.z>/                     # 资产包本体,按字节原样复制自作者站点;L3 覆盖
 │               ├── asset.json               # 包元数据
-│               ├── <类型目录>/*.json          # 四类内容,按包内 types 取舍
+│               ├── <类型目录>/*.json          # 五类内容,按包内 types 取舍
 │               └── README.md                # 可选,面向人的说明
 ├── catalog/                                 # 登记副本,复制自 catalog/ 并剔除本次被剔除的包;不进任何清单
 │   ├── README.md                            # 随登记目录原样复制

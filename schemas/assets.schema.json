@@ -31,7 +31,7 @@
         "uniqueItems": true,
         "items": {
           "type": "string",
-          "enum": ["persona", "labels", "strategies", "injection"]
+          "enum": ["persona", "labels", "strategies", "injection", "examples"]
         },
         "description": "内容类型声明,取自包元数据的 types,与包内实际内容双向一致"
       }

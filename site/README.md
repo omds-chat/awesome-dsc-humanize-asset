@@ -31,9 +31,9 @@
 | 字段 | 对应上游 | 含义 |
 |:---:|:---:|:---:|
 | `assetSpecVersion` | `spec_version` | 本合集据以判定资产包合规的规范版本 |
-| `assetFormatVersion` | `format_version` | 拉取时接受的包元数据 `formatVersion` |
+| `assetFormatVersion` | `format_version` | 拉取时接受的包元数据 `formatVersion` 主版本基线(当前接受 `1.0.0` 与 `1.1.0`) |
 
-上游升版时,改这两个字段并同步 `scripts/lib/remote.mjs` 的字段约束;不做静默兼容。
+上游升版时,改这两个字段并同步 `scripts/lib/remote.mjs` 的字段约束;主版本不同的包显式拒绝,不做静默迁移。
 
 ## 没有站点工程
 

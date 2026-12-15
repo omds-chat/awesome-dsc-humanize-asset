@@ -25,7 +25,7 @@
 ├── versions.json                    版本索引:latest、versions 与每个版本的包内文件列表
 └── <版本>/                          包根,内容与资产包布局一致
     ├── asset.json                   包元数据
-    ├── <类型目录>/<内容文件>.json     四类内容,按包内的 types 取舍
+    ├── <类型目录>/<内容文件>.json     五类内容,按包内的 types 取舍
     └── README.md                    可选,面向人的说明,不属于内容
 ```
 
@@ -77,7 +77,7 @@ catalog/
 |:---:|:---:|:---:|
 | 1 | 脚本语法;仓库级校验(`catalog/`、`certs/`、`site/` 形状,标签词表,下架记录与登记一致) | `check-syntax.mjs`、`verify-catalog.mjs` |
 | 2 | 合集 EEC 证书链:由资产根签发、未过期、`keyUsage` 与 `basicConstraints` 合规 | `openssl verify` 与 `openssl x509` |
-| 3 | 按登记拉取:`versions.json` 合规、`latest` 在列表内、版本不重复、包根条目、元数据字段封闭且取值合法、类型声明与类型目录双向一致、内容标识唯一、`formatVersion` 与 `site/meta.json` 一致 | `build-from-catalog.mjs` |
+| 3 | 按登记拉取:`versions.json` 合规、`latest` 在列表内、版本不重复、包根条目、元数据字段封闭且取值合法、类型声明与类型目录双向一致、内容标识唯一、`formatVersion` 与 `site/meta.json` 声明的格式版本同主版本 | `build-from-catalog.mjs` |
 | 4 | 生成索引与三层清单,核对覆盖范围与 SHA-512、索引与登记副本一致 | `verify-bundle.mjs` |
 | 5 | 三层清单签名就位且是 DER,并用 `openssl cms -verify` 独立验签 | workflow 的 openssl 步骤 |
 | 6 | 发布目录结构自检:必需文件齐全、根证书不下发、`certs/` 下只有来源文件夹 | workflow 的 shell 检查 |
@@ -105,7 +105,7 @@ catalog/
 | `versions.json` 缺 `files`、`files` 缺 `asset.json`、`latest` 不在 `versions` 内、版本重复 | 运行期异常,该包本次被剔除 |
 | 包根出现 `asset.json`、已声明类型目录与 `README.md` 之外的条目,如签名材料、暂存文件或使用状态 | 运行期异常,该包本次被剔除;带签名材料按格式错误拒绝 |
 | `types` 声明与类型目录不一致、内容标识在同一类型内重复 | 运行期异常,该包本次被剔除 |
-| `formatVersion` 与 `site/meta.json` 声明的不一致,`id` 或 `version` 与目录不符 | 运行期异常,该包本次被剔除 |
+| `formatVersion` 与 `site/meta.json` 声明的主版本不一致,`id` 或 `version` 与目录不符 | 运行期异常,该包本次被剔除 |
 | 包需要后端服务或可执行脚本 | 不收录 |
 | 站点不可公开访问或静态资源不可跨域读取 | 收录后拉取失败,该包本次被剔除 |
 
